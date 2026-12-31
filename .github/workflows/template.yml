@@ -10,7 +10,7 @@ on:
   workflow_call:
     inputs:
       agent-skills-ref:
-        description: Commit of the-finest-info/agent-skills that replaces the vendored library
+        description: Commit of thst71/agent-skills that replaces the vendored library
         type: string
         required: true
 
@@ -33,11 +33,11 @@ jobs:
       # Called from agent-skills, the template's main; otherwise the event's commit
       - uses: actions/checkout@v7
         with:
-          repository: the-finest-info/project-template
+          repository: thst71/project-template
       - uses: actions/checkout@v7
         if: inputs.agent-skills-ref
         with:
-          repository: the-finest-info/agent-skills
+          repository: thst71/agent-skills
           ref: ${{ inputs.agent-skills-ref }}
           path: agent-skills
       # As vendor.sh does with a tag: the library's files without export-ignore, and its VERSION
@@ -119,7 +119,7 @@ jobs:
         run: |
           .agents/skills/spec-system/bin/validate-specs -test-report build/bdt/cucumber.json
           .agents/skills/spec-system/bin/validate-specs -trace-report -results build/bdt/cucumber.json
-      - uses: the-finest-info/release-actions/render-docs@297470ea458c0c02ba5e226c9d9cc9d117913c8d # v0.2.2
+      - uses: thst71/release-actions/render-docs@297470ea458c0c02ba5e226c9d9cc9d117913c8d # v0.2.2
         if: runner.os == 'Linux'
         with:
           version: template-${{ github.run_number }}
@@ -134,11 +134,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          repository: the-finest-info/project-template
+          repository: thst71/project-template
       - uses: actions/checkout@v7
         if: inputs.agent-skills-ref
         with:
-          repository: the-finest-info/agent-skills
+          repository: thst71/agent-skills
           ref: ${{ inputs.agent-skills-ref }}
           path: agent-skills
       - name: Library under test
@@ -150,6 +150,6 @@ jobs:
           echo "0.0.0-$(git -C agent-skills rev-parse --short=12 HEAD)" >.agents/skills/VERSION
           rm -rf agent-skills
       - run: ./init.sh ${{ matrix.variant }} hello-docs
-      - uses: the-finest-info/release-actions/render-docs@297470ea458c0c02ba5e226c9d9cc9d117913c8d # v0.2.2
+      - uses: thst71/release-actions/render-docs@297470ea458c0c02ba5e226c9d9cc9d117913c8d # v0.2.2
         with:
           version: template-${{ github.run_number }}
